@@ -1,0 +1,8 @@
+{
+    "python.defaultInterpreterPath": "D:/python/python.exe",
+    "python.analysis.extraPaths": [
+        "${workspaceFolder}"
+    ],
+    "python-envs.defaultEnvManager": "ms-python.python:system",
+    "git.ignoreLimitWarning": true
+}

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Credit Scoring Model</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Credit Scoring Application</h1>
+      <p>Enter applicant financial details to estimate creditworthiness.</p>
+
+      <form method="post">
+        <div class="grid">
+          <label>Income<input name="income" type="number" step="0.01" required /></label>
+          <label>Debt-to-Income Ratio<input name="debt_to_income_ratio" type="number" step="0.01" required /></label>
+          <label>Credit Utilization<input name="credit_utilization" type="number" step="0.01" required /></label>
+          <label>Payment History<input name="payment_history" type="number" step="0.01" required /></label>
+          <label>Late Payments<input name="late_payments" type="number" step="1" required /></label>
+          <label>Loan Amount<input name="loan_amount" type="number" step="0.01" required /></label>
+          <label>Savings Balance<input name="savings_balance" type="number" step="0.01" required /></label>
+          <label>Employment Years<input name="employment_years" type="number" step="1" required /></label>
+        </div>
+        <button type="submit">Predict</button>
+      </form>
+
+      {% if result %}
+      <div class="result">
+        <h2>Prediction: {{ result.prediction }}</h2>
+        <p>Confidence: {{ result.probability }}%</p>
+      </div>
+      {% endif %}
+    </div>
+  </body>
+</html>
